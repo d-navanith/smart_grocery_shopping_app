@@ -1,9 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import officialLogo from '../assets/ceylon_foods_official_logo.png';
 import {
   X,
   Plus,
   Minus,
+  ChevronLeft,
+  ChevronRight,
+  ZoomIn,
+  ZoomOut,
   ShoppingBag,
   ShoppingCart,
   Trash2,
@@ -98,8 +102,20 @@ export const Modals: React.FC<ModalsProps> = ({
   t
 }) => {
   // Product Modal State
-  const [modalWeight, setModalWeight] = useState('1kg');
+  const [modalWeight, setModalWeight] = useState('100g');
   const [modalQty, setModalQty] = useState(1);
+  const [isImageZoomed, setIsImageZoomed] = useState(false);
+  const [modalTouchStartX, setModalTouchStartX] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (selectedProduct) {
+      const defaultWeight =
+        selectedProduct.availableWeights?.[0] || selectedProduct.unitWeight || selectedProduct.unit || '1kg';
+      setModalWeight(defaultWeight);
+      setModalQty(1);
+      setIsImageZoomed(false);
+    }
+  }, [selectedProduct]);
 
   // Auth Modal State
   const [authTab, setAuthTab] = useState<'LOGIN' | 'REGISTER' | 'FORGOT_PASSWORD'>('LOGIN');
@@ -399,29 +415,177 @@ export const Modals: React.FC<ModalsProps> = ({
               </button>
             </div>
 
-            {/* Product Image Showcase */}
-            <div className="relative h-64 bg-[#F2F7F4] dark:bg-zinc-900 flex items-center justify-center p-6 border-b border-[#15875D]/20">
-              <img
-                src={selectedProduct.imageUrl}
-                alt={selectedProduct.title}
-                className="w-full h-full object-contain drop-shadow-md"
-              />
-              <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                <span className="px-3 py-1 rounded-md text-xs font-bold bg-[#0A6847] text-white shadow-sm">
-                  ✨ {selectedProduct.aiFreshnessScore}% Freshness
-                </span>
-                {selectedProduct.isOrganic && (
-                  <span className="px-3 py-1 rounded-md text-xs font-bold bg-[#F8C519] text-[#664E00] border border-[#C08512]/40 shadow-sm">
-                    Authentic Sri Lankan Import
-                  </span>
-                )}
-              </div>
-              {selectedProduct.originalPrice && selectedProduct.originalPrice > selectedProduct.price && (
-                <div className="absolute bottom-3 right-4 px-2.5 py-1 rounded-md bg-[#F96D26] text-white text-xs font-bold shadow-sm">
-                  Save {Math.round(((selectedProduct.originalPrice - selectedProduct.price) / selectedProduct.originalPrice) * 100)}%
-                </div>
-              )}
-            </div>
+            {/* Product Image Showcase with Multi-Packet Sliding Carousel & High-Quality Zoom */}
+            {(() => {
+              const modalWeights =
+                selectedProduct.availableWeights && selectedProduct.availableWeights.length > 1
+                  ? selectedProduct.availableWeights
+                  : [selectedProduct.availableWeights?.[0] || selectedProduct.unitWeight || selectedProduct.unit];
+              const isModalMultiPack = modalWeights.length > 1;
+              const activeModalIdx = Math.max(0, modalWeights.indexOf(modalWeight));
+              const activeModalPrice = getProductPriceForWeight(selectedProduct, modalWeight);
+              const activeModalOrigPrice = getProductOriginalPriceForWeight(selectedProduct, modalWeight);
+
+              const slideModalPacket = (delta: number) => {
+                if (!isModalMultiPack) return;
+                const nextIdx = (activeModalIdx + delta + modalWeights.length) % modalWeights.length;
+                setModalWeight(modalWeights[nextIdx]);
+              };
+
+              return (
+                <>
+                  <div
+                    className="relative h-72 sm:h-80 bg-white dark:bg-zinc-900 overflow-hidden border-b border-[#15875D]/20 select-none"
+                    onTouchStart={(e) => {
+                      if (!isModalMultiPack) return;
+                      setModalTouchStartX(e.touches[0].clientX);
+                    }}
+                    onTouchEnd={(e) => {
+                      if (!isModalMultiPack || modalTouchStartX === null) return;
+                      const diff = modalTouchStartX - e.changedTouches[0].clientX;
+                      if (Math.abs(diff) > 40) {
+                        slideModalPacket(diff > 0 ? 1 : -1);
+                      }
+                      setModalTouchStartX(null);
+                    }}
+                  >
+                    {/* Smooth Sliding Track */}
+                    <div
+                      className="flex w-full h-full transition-transform duration-350 ease-out"
+                      style={{ transform: `translateX(-${activeModalIdx * 100}%)` }}
+                    >
+                      {modalWeights.map((w) => {
+                        const slideImg = selectedProduct.weightImages?.[w] || selectedProduct.imageUrl;
+                        return (
+                          <div
+                            key={w}
+                            onClick={() => setIsImageZoomed(z => !z)}
+                            className="w-full h-full shrink-0 flex items-center justify-center p-5 cursor-zoom-in"
+                          >
+                            <img
+                              src={slideImg}
+                              alt={`${selectedProduct.title} - ${w}`}
+                              onError={(e) => {
+                                (e.target as HTMLImageElement).src = selectedProduct.imageUrl;
+                              }}
+                              className={`w-full h-full object-contain drop-shadow-md transition-transform duration-300 ${
+                                isImageZoomed ? 'scale-150 cursor-zoom-out' : 'hover:scale-105'
+                              }`}
+                            />
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Top-Left Freshness & Origin Badges */}
+                    <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 pointer-events-none z-10">
+                      <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#0A6847] text-white shadow-sm">
+                        ✨ {selectedProduct.aiFreshnessScore}% Freshness
+                      </span>
+                      {isModalMultiPack && (
+                        <span className="px-2.5 py-1 rounded-md text-[11px] font-bold bg-[#F8C519] text-[#664E00] border border-[#C08512]/40 shadow-sm">
+                          Viewing: {modalWeight} Pack
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Top-Right High-Quality Zoom Button */}
+                    <button
+                      type="button"
+                      onClick={() => setIsImageZoomed(z => !z)}
+                      className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 dark:bg-zinc-800/95 border border-[#15875D]/30 text-[#0A6847] dark:text-[#80F6C7] shadow-sm flex items-center justify-center hover:bg-[#0A6847] hover:text-white transition z-10 cursor-pointer"
+                      title={isImageZoomed ? 'Reset Zoom' : 'High-Quality Zoom View'}
+                    >
+                      {isImageZoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
+                    </button>
+
+                    {/* Left / Right Slide Arrows */}
+                    {isModalMultiPack && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => slideModalPacket(-1)}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 dark:bg-zinc-800/95 border border-[#15875D]/30 text-[#0A6847] dark:text-[#80F6C7] shadow-md flex items-center justify-center hover:bg-[#0A6847] hover:text-white transition z-10 cursor-pointer"
+                          aria-label="Previous packet"
+                        >
+                          <ChevronLeft className="w-5 h-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => slideModalPacket(1)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/95 dark:bg-zinc-800/95 border border-[#15875D]/30 text-[#0A6847] dark:text-[#80F6C7] shadow-md flex items-center justify-center hover:bg-[#0A6847] hover:text-white transition z-10 cursor-pointer"
+                          aria-label="Next packet"
+                        >
+                          <ChevronRight className="w-5 h-5" />
+                        </button>
+                      </>
+                    )}
+
+                    {/* Bottom-Left Slide Dots */}
+                    {isModalMultiPack && (
+                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xs px-3 py-1.5 rounded-full border border-slate-200 dark:border-zinc-700 shadow-xs z-10">
+                        {modalWeights.map((w, idx) => (
+                          <button
+                            key={w}
+                            type="button"
+                            onClick={() => setModalWeight(w)}
+                            className={`h-2 rounded-full transition-all cursor-pointer ${
+                              idx === activeModalIdx
+                                ? 'w-6 bg-[#0A6847]'
+                                : 'w-2 bg-slate-300 dark:bg-zinc-600 hover:bg-[#15875D]'
+                            }`}
+                            aria-label={`Select ${w} packet`}
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {activeModalOrigPrice > activeModalPrice && (
+                      <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-[#F96D26] text-white text-xs font-bold shadow-sm z-10">
+                        Save {Math.round(((activeModalOrigPrice - activeModalPrice) / activeModalOrigPrice) * 100)}%
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Interactive Packet Variant Thumbnail Strip */}
+                  {isModalMultiPack && (
+                    <div className="px-5 py-2.5 bg-[#F2F7F4] dark:bg-zinc-900/80 border-b border-[#15875D]/20 flex items-center justify-center gap-2.5 overflow-x-auto">
+                      {modalWeights.map((w) => {
+                        const isActive = w === modalWeight;
+                        const thumbImg = selectedProduct.weightImages?.[w] || selectedProduct.imageUrl;
+                        const wPrice = getProductPriceForWeight(selectedProduct, w);
+                        return (
+                          <button
+                            key={w}
+                            type="button"
+                            onClick={() => setModalWeight(w)}
+                            className={`flex items-center gap-2.5 px-3 py-1.5 rounded-xl border-2 transition cursor-pointer shrink-0 ${
+                              isActive
+                                ? 'bg-white dark:bg-zinc-800 border-[#0A6847] shadow-sm'
+                                : 'bg-white/70 dark:bg-zinc-800/50 border-transparent hover:border-[#15875D]/40'
+                            }`}
+                          >
+                            <img
+                              src={thumbImg}
+                              alt={w}
+                              className="w-10 h-10 rounded-md object-contain bg-white p-0.5 border border-slate-100"
+                            />
+                            <div className="text-left leading-tight">
+                              <span className={`text-xs font-extrabold block ${isActive ? 'text-[#0A6847] dark:text-[#80F6C7]' : 'text-slate-700 dark:text-zinc-300'}`}>
+                                {w} Pack
+                              </span>
+                              <span className="text-[11px] font-bold text-[#F96D26]">
+                                {wPrice.toFixed(2)} lei
+                              </span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </>
+              );
+            })()}
 
             <div className="p-6 space-y-4">
               <div className="flex items-start justify-between gap-4">
@@ -1141,7 +1305,11 @@ export const Modals: React.FC<ModalsProps> = ({
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-14 h-14 rounded-lg bg-white p-1.5 border border-[#15875D]/20 flex items-center justify-center shrink-0">
-                        <img src={item.product.imageUrl} alt="" className="w-full h-full object-contain" />
+                        <img
+                          src={(item.selectedWeight && item.product.weightImages?.[item.selectedWeight]) || item.product.imageUrl}
+                          alt=""
+                          className="w-full h-full object-contain"
+                        />
                       </div>
                       <div>
                         <h4 className="text-xs font-bold text-black dark:text-white line-clamp-1">

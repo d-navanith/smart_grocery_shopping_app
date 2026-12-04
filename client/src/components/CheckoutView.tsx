@@ -371,7 +371,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                 >
                   <div className="flex items-center gap-2.5">
                     <img
-                      src={item.product.imageUrl}
+                      src={(item.selectedWeight && item.product.weightImages?.[item.selectedWeight]) || item.product.imageUrl}
                       alt=""
                       className="w-10 h-10 rounded-md object-contain bg-[#F2F7F4] p-1"
                     />

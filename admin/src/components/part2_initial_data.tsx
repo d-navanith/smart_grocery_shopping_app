@@ -16,7 +16,7 @@ export const INITIAL_PRODUCTS: Product[] = [
 {
     id: 'prod-annam-chilli-powder',
     sku: 'SP-CHL-001',
-    title: 'Annam Hot Chilli Powder (මිරිස් කුඩු - 500g)',
+    title: 'Annam Hot Chilli Powder (මිරිස් කුඩු)',
     description: 'Vibrant, fiery red pure chilli powder from Annam. Ground from sun-dried ripe chillies to deliver signature Sri Lankan spicy punch and rich red curry colour.',
     category: 'Spices & Curry',
     brand: 'Annam',
@@ -35,12 +35,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 142,
     availableWeights: ['100g', '1kg'],
     weightPrices: { '100g': 8.00, '1kg': 77.00 },
+    weightImages: { '100g': '/products/prod-annam-chilli-powder.jpg', '1kg': '/products/prod-annam-chilli-powder-1kg.jpg' },
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-wijaya-chilli-powder',
     sku: 'SP-CHL-002',
-    title: 'Wijaya Pure Chilli Powder (විජය මිරිස් කුඩු - 250g)',
+    title: 'Wijaya Pure Chilli Powder (විජය මිරිස් කුඩු)',
     description: 'The household staple across Sri Lanka. Wijaya pure ground red chilli powder delivers the perfect balance of intense heat and deep aroma for everyday meat and vegetable curries.',
     category: 'Spices & Curry',
     brand: 'Wijaya Products',
@@ -48,7 +49,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 11.50,
     unit: '100g Pack',
     unitWeight: '100g',
-    imageUrl: '/products/prod-wijaya-chilli-powder.jpg',
+    imageUrl: '/products/prod-wijaya-chilli-powder-100g.jpg',
     stock: 140,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -59,12 +60,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 310,
     availableWeights: ['100g', '250g'],
     weightPrices: { '100g': 9.50, '250g': 22.50 },
+    weightImages: { '100g': '/products/prod-wijaya-chilli-powder-100g.jpg', '250g': '/products/prod-wijaya-chilli-powder.jpg' },
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-hiruni-chilli-powder',
     sku: 'SP-CHL-003',
-    title: 'Hiruni Chilli Powder (හිරුනි මිරිස් කුඩු - 250g)',
+    title: 'Hiruni Chilli Powder (හිරුනි මිරිස් කුඩු)',
     description: 'Finely milled authentic Ceylon red chilli powder by Hiruni Products. Sourced from traditional dry-zone harvests for vibrant flavour and heat.',
     category: 'Spices & Curry',
     brand: 'Hiruni Products',
@@ -83,6 +85,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 88,
     availableWeights: ['100g', '250g'],
     weightPrices: { '100g': 8.00, '250g': 19.00 },
+    weightImages: { '100g': '/products/prod-hiruni-chilli-powder.jpg', '250g': '/products/prod-hiruni-chilli-powder-250g.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -111,7 +114,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-wijaya-curry-powder',
     sku: 'SP-CUR-005',
-    title: 'Wijaya Raw Curry Powder (විජය අමු තුනපහ කුඩු - 250g)',
+    title: 'Wijaya Raw Curry Powder (විජය අමු තුනපහ කුඩු)',
     description: 'Traditional unroasted Ceylon curry powder containing coriander, cumin, fennel, and fragrant spices. Ideal for light vegetable curries, dhal, and coconut gravy preparations.',
     category: 'Spices & Curry',
     brand: 'Wijaya Products',
@@ -119,7 +122,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 11.50,
     unit: '100g Pack',
     unitWeight: '100g',
-    imageUrl: '/products/prod-wijaya-curry-powder.jpg',
+    imageUrl: '/products/prod-wijaya-curry-powder-100g.jpg',
     stock: 135,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -130,12 +133,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 280,
     availableWeights: ['100g', '250g'],
     weightPrices: { '100g': 9.50, '250g': 21.50 },
+    weightImages: { '100g': '/products/prod-wijaya-curry-powder-100g.jpg', '250g': '/products/prod-wijaya-curry-powder.jpg' },
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-wijaya-meat-curry-powder',
     sku: 'SP-CUR-006',
-    title: 'Wijaya Meat Curry Powder (විජය මස් කරි කුඩු - 250g)',
+    title: 'Wijaya Meat Curry Powder (විජය මස් කරි කුඩු)',
     description: 'Specialised spice blend enriched with roasted cloves, cardamom, cinnamon, and pepper designed specifically for rich chicken, beef, pork, and mutton village curries.',
     category: 'Spices & Curry',
     brand: 'Wijaya Products',
@@ -143,7 +147,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 13.50,
     unit: '100g Pack',
     unitWeight: '100g',
-    imageUrl: '/products/prod-wijaya-meat-curry-powder.jpg',
+    imageUrl: '/products/prod-wijaya-meat-curry-powder-100g.jpg',
     stock: 125,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -154,12 +158,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 340,
     availableWeights: ['100g', '250g'],
     weightPrices: { '100g': 11.00, '250g': 25.00 },
+    weightImages: { '100g': '/products/prod-wijaya-meat-curry-powder-100g.jpg', '250g': '/products/prod-wijaya-meat-curry-powder.jpg' },
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-wijaya-roasted-curry-powder',
     sku: 'SP-CUR-007',
-    title: 'Wijaya Roasted Curry Powder (විජය බැදපු තුනපහ කුඩු - 250g)',
+    title: 'Wijaya Roasted Curry Powder (විජය බැදපු තුනපහ කුඩු)',
     description: 'The golden standard of Sri Lankan cooking. Coriander, cumin, sweet cumin, and curry leaves artisanally slow-roasted to deep perfection. The soul of traditional Ceylon red and black curries.',
     category: 'Spices & Curry',
     brand: 'Wijaya Products',
@@ -167,7 +172,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 13.00,
     unit: '100g Pack',
     unitWeight: '100g',
-    imageUrl: '/products/prod-wijaya-roasted-curry-powder.jpg',
+    imageUrl: '/products/prod-wijaya-roasted-curry-powder-100g.jpg',
     stock: 150,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -178,12 +183,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 460,
     availableWeights: ['100g', '250g'],
     weightPrices: { '100g': 10.50, '250g': 21.50 },
+    weightImages: { '100g': '/products/prod-wijaya-roasted-curry-powder-100g.jpg', '250g': '/products/prod-wijaya-roasted-curry-powder.jpg' },
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-hiruni-curry-powder',
     sku: 'SP-CUR-008',
-    title: 'Hiruni Curry Powder (හිරුනි අමු තුනපහ - 250g)',
+    title: 'Hiruni Curry Powder (හිරුනි අමු තුනපහ)',
     description: 'Aromatic unroasted Ceylon curry powder from Hiruni Products. Freshly ground coriander, cumin, and fragrant herbs for gentle vegetable curries.',
     category: 'Spices & Curry',
     brand: 'Hiruni Products',
@@ -202,6 +208,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 95,
     availableWeights: ['100g', '250g'],
     weightPrices: { '100g': 9.00, '250g': 20.50 },
+    weightImages: { '100g': '/products/prod-hiruni-curry-powder.jpg', '250g': '/products/prod-hiruni-curry-powder-250g.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -230,7 +237,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-hiruni-meat-curry-powder',
     sku: 'SP-CUR-010',
-    title: 'Hiruni Meat Curry Powder (හිරුනි මස් කරි කුඩු - 250g)',
+    title: 'Hiruni Meat Curry Powder (හිරුනි මස් කරි කුඩු)',
     description: 'Carefully roasted spices formulated by Hiruni for bold mutton, chicken, and fish curries. Warm cloves, black pepper, and cardamoms.',
     category: 'Spices & Curry',
     brand: 'Hiruni Products',
@@ -249,12 +256,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 82,
     availableWeights: ['100g', '250g'],
     weightPrices: { '100g': 9.50, '250g': 22.50 },
+    weightImages: { '100g': '/products/prod-hiruni-meat-curry-powder.jpg', '250g': '/products/prod-hiruni-meat-curry-powder-250g.jpg' },
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-wijaya-chilli-pieces',
     sku: 'SP-CHP-011',
-    title: 'Wijaya Chilli Pieces (විජය කෑලි මිරිස් - 250g)',
+    title: 'Wijaya Chilli Pieces (විජය කෑලි මිරිස්)',
     description: 'Coarsely crushed sun-dried red chilli flakes by Wijaya. Crucial for tempering (theldala), devilled dishes, pol sambol, and spicy street kottu.',
     category: 'Spices & Curry',
     brand: 'Wijaya Products',
@@ -262,7 +270,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 12.00,
     unit: '100g Pack',
     unitWeight: '100g',
-    imageUrl: '/products/prod-wijaya-chilli-pieces.jpg',
+    imageUrl: '/products/prod-wijaya-chilli-pieces-100g.jpg',
     stock: 140,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -273,12 +281,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 260,
     availableWeights: ['100g', '250g'],
     weightPrices: { '100g': 9.50, '250g': 22.00 },
+    weightImages: { '100g': '/products/prod-wijaya-chilli-pieces-100g.jpg', '250g': '/products/prod-wijaya-chilli-pieces.jpg' },
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-hiruni-chilli-pieces',
     sku: 'SP-CHP-012',
-    title: 'Hiruni Chilli Pieces (හිරුනි කෑලි මිරිස් - 250g)',
+    title: 'Hiruni Chilli Pieces (හිරුනි කෑලි මිරිස්)',
     description: 'Crushed dried red chillies from Hiruni Products. Excellent colour, seeds, and flaky crunch for tempering onions, sprats, and dhal.',
     category: 'Spices & Curry',
     brand: 'Hiruni Products',
@@ -297,12 +306,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 76,
     availableWeights: ['100g', '250g'],
     weightPrices: { '100g': 8.00, '250g': 20.00 },
+    weightImages: { '100g': '/products/prod-hiruni-chilli-pieces.jpg', '250g': '/products/prod-hiruni-chilli-pieces-250g.jpg' },
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-annam-chilli-pieces',
     sku: 'SP-CHP-013',
-    title: 'Annam Crushed Chilli Flakes / Pieces (500g)',
+    title: 'Annam Crushed Chilli Pieces (කෑලි මිරිස්)',
     description: 'Premium whole crushed red chillies in economical 500g pack by Annam. Clean, spicy, and perfectly textured for heavy culinary use.',
     category: 'Spices & Curry',
     brand: 'Annam',
@@ -321,6 +331,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 130,
     availableWeights: ['100g', '250g', '750g'],
     weightPrices: { '100g': 8.00, '250g': 20.00, '750g': 55.00 },
+    weightImages: { '100g': '/products/prod-annam-chilli-pieces.jpg', '250g': '/products/prod-annam-chilli-pieces-250g.jpg', '750g': '/products/prod-annam-chilli-pieces-750g.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -579,7 +590,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-basmati-rice',
     sku: 'RC-BAS-025',
-    title: 'Royal Long Grain Basmati Rice (බාස්මතී සහල් - 5kg)',
+    title: 'Royal Long Grain Basmati Rice (බාස්මතී සහල්)',
     description: 'Aged extra-long grain fragrant basmati rice. Fluffy, slender separate grains perfect for festive Sri Lankan yellow rice, biryani, and ghee rice banquets.',
     category: 'Rice & Grains',
     brand: 'Araliya Lanka',
@@ -587,7 +598,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 19.00,
     unit: '1kg Bag',
     unitWeight: '1kg',
-    imageUrl: '/products/prod-basmati-rice.jpg',
+    imageUrl: '/products/prod-basmati-rice-1kg.jpg',
     stock: 110,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -598,6 +609,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 310,
     availableWeights: ['1kg', '5kg'],
     weightPrices: { '1kg': 16.00, '5kg': 80.00 },
+    weightImages: { '1kg': '/products/prod-basmati-rice-1kg.jpg', '5kg': '/products/prod-basmati-rice.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -611,7 +623,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 17.50,
     unit: '1kg Bag',
     unitWeight: '1kg',
-    imageUrl: '/products/prod-supiri-keeri-rice.jpg',
+    imageUrl: '/products/prod-supiri-keeri-rice-1kg.jpg',
     stock: 130,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -622,6 +634,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 520,
     availableWeights: ['1kg', '5kg'],
     weightPrices: { '1kg': 14.50, '5kg': 70.00 },
+    weightImages: { '1kg': '/products/prod-supiri-keeri-rice-1kg.jpg', '5kg': '/products/prod-supiri-keeri-rice.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -650,7 +663,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-red-raw-rice',
     sku: 'RC-RED-028',
-    title: 'Araliya Traditional Red Raw Rice (රතු කැකුළු සහල් - 5kg)',
+    title: 'Araliya Traditional Red Raw Rice (රතු කැකුළු සහල්)',
     description: 'Unpolished nutrient-dense Sri Lankan red raw rice packed with natural bran, fiber, iron, and minerals. Healthy low-GI staple with an exquisite nutty chew.',
     category: 'Rice & Grains',
     brand: 'Araliya Lanka',
@@ -658,7 +671,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 17.50,
     unit: '1kg Bag',
     unitWeight: '1kg',
-    imageUrl: '/products/prod-red-raw-rice.jpg',
+    imageUrl: '/products/prod-red-raw-rice-1kg.jpg',
     stock: 115,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -669,6 +682,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 410,
     availableWeights: ['1kg', '5kg'],
     weightPrices: { '1kg': 14.50, '5kg': 70.00 },
+    weightImages: { '1kg': '/products/prod-red-raw-rice-1kg.jpg', '5kg': '/products/prod-red-raw-rice.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -697,7 +711,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-white-rice-flour',
     sku: 'FL-WHT-030',
-    title: 'Harischandra White Rice Flour (සුදු හාල් පිටි - 1kg)',
+    title: 'Harischandra White Rice Flour (සුදු හාල් පිටි)',
     description: 'Finely milled white rice flour by Harischandra. Perfect for crispy appa (hoppers), delicate idiyappam (string hoppers), pittu, and traditional sweetmeats (kavum & kokis).',
     category: 'Flour & Grains',
     brand: 'Harischandra',
@@ -705,7 +719,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 10.00,
     unit: '500g Pack',
     unitWeight: '500g',
-    imageUrl: '/products/prod-white-rice-flour.jpg',
+    imageUrl: '/products/prod-white-rice-flour-500g.jpg',
     stock: 120,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -716,6 +730,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 215,
     availableWeights: ['500g', '1kg'],
     weightPrices: { '500g': 8.00, '1kg': 15.00 },
+    weightImages: { '500g': '/products/prod-white-rice-flour-500g.jpg', '1kg': '/products/prod-white-rice-flour.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -928,7 +943,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-maggi-coconut-powder',
     sku: 'CC-MAG-040',
-    title: 'Maggi Coconut Milk Powder (මැගී පොල් කිරි කුඩු - 300g)',
+    title: 'Maggi Coconut Milk Powder (මැගී පොල් කිරි කුඩු)',
     description: 'Made from fresh Sri Lankan coconuts. The ultimate kitchen convenience for instantly whipping up rich, thick coconut milk (miti kiri) or thin milk (diya kiri) for curries, sodhi, and desserts.',
     category: 'Coconut Products',
     brand: 'Maggi Lanka',
@@ -947,12 +962,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 490,
     availableWeights: ['300g', '1kg'],
     weightPrices: { '300g': 28.00, '1kg': 90.00 },
+    weightImages: { '300g': '/products/prod-maggi-coconut-powder.jpg', '1kg': '/products/prod-maggi-coconut-powder-1kg.jpg' },
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-annam-coconut-powder',
     sku: 'CC-ANN-041',
-    title: 'Annam Premium Coconut Milk Powder (300g)',
+    title: 'Annam Premium Coconut Milk Powder',
     description: 'Pure, creamy powdered coconut milk from Annam. Soluble instantly in warm water with zero clumping, giving authentic island taste to savoury gravies.',
     category: 'Coconut Products',
     brand: 'Annam',
@@ -971,6 +987,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 165,
     availableWeights: ['300g', '1kg'],
     weightPrices: { '300g': 27.00, '1kg': 80.00 },
+    weightImages: { '300g': '/products/prod-annam-coconut-powder.jpg', '1kg': '/products/prod-annam-coconut-powder-1kg.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -1338,7 +1355,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: true,
     rating: 4.9,
     reviewsCount: 210,
-    availableWeights: ['300g', '500g'],
+    availableWeights: ['500g'],
     productType: 'Packaged Goods'
   },
   {
@@ -1522,13 +1539,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: true,
     rating: 5,
     reviewsCount: 340,
-    availableWeights: ['100g', '200g', '500g'],
+    availableWeights: ['100g'],
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-watawala-tea-powder',
     sku: 'TE-WAT-066',
-    title: 'Watawala Pure Ceylon Tea Powder (වටවල තේ කුඩු - 400g)',
+    title: 'Watawala Pure Ceylon Tea Powder (වටවල තේ කුඩු)',
     description: 'Sri Lanka’s number one chosen tea blend. Sourced from high-grown plantations, Watawala gives deep rich colour, strong character, and refreshing aroma with every brew.',
     category: 'Tea, Coffee & Beverages',
     brand: 'Watawala',
@@ -1536,7 +1553,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 15.00,
     unit: '100g Pack',
     unitWeight: '100g',
-    imageUrl: '/products/prod-watawala-tea-powder.jpg',
+    imageUrl: '/products/prod-watawala-tea-powder-100g.jpg',
     stock: 140,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -1547,6 +1564,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 460,
     availableWeights: ['100g', '200g'],
     weightPrices: { '100g': 12.50, '200g': 25.00 },
+    weightImages: { '100g': '/products/prod-watawala-tea-powder-100g.jpg', '200g': '/products/prod-watawala-tea-powder.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -1592,7 +1610,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: true,
     rating: 4.9,
     reviewsCount: 195,
-    availableWeights: ['50 Bags', '100 Bags'],
+    availableWeights: ['100g'],
     productType: 'Packaged Goods'
   },
   {
@@ -1615,7 +1633,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: false,
     rating: 5,
     reviewsCount: 420,
-    availableWeights: ['100g', '200g'],
+    availableWeights: ['200g'],
     productType: 'Packaged Goods'
   },
   {
@@ -1690,7 +1708,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-maliban-chocolate-biscuit',
     sku: 'BS-CHB-073',
-    title: 'Maliban Classic Chocolate Biscuits (200g)',
+    title: 'Maliban Classic Chocolate Biscuits',
     description: 'Rich cocoa-infused biscuits with smooth chocolate cream layers. Loved by adults and kids alike.',
     category: 'Biscuits & Snacks',
     brand: 'Maliban',
@@ -1709,6 +1727,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 195,
     availableWeights: ['200g', '500g'],
     weightPrices: { '200g': 9.00, '500g': 21.50 },
+    weightImages: { '200g': '/products/prod-maliban-chocolate-biscuit.jpg', '500g': '/products/prod-maliban-chocolate-biscuit-500g.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -1731,7 +1750,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: false,
     rating: 5,
     reviewsCount: 560,
-    availableWeights: ['100g', '200g'],
+    availableWeights: ['200g'],
     productType: 'Packaged Goods'
   },
   {
@@ -1823,7 +1842,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: false,
     rating: 5,
     reviewsCount: 490,
-    availableWeights: ['300g', '500g'],
+    availableWeights: ['500g'],
     productType: 'Packaged Goods'
   },
   {
@@ -1846,7 +1865,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: false,
     rating: 5,
     reviewsCount: 520,
-    availableWeights: ['400g', '1kg'],
+    availableWeights: ['400g'],
     productType: 'Packaged Goods'
   },
   {
@@ -1869,7 +1888,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: false,
     rating: 4.9,
     reviewsCount: 280,
-    availableWeights: ['400g', '900g'],
+    availableWeights: ['400g'],
     productType: 'Packaged Goods'
   },
   {
@@ -1938,7 +1957,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: false,
     rating: 4.9,
     reviewsCount: 260,
-    availableWeights: ['400g', '1kg'],
+    availableWeights: ['400g'],
     productType: 'Packaged Goods'
   },
   {
@@ -2053,7 +2072,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: false,
     rating: 4.8,
     reviewsCount: 130,
-    availableWeights: ['10 Mats', '20 Mats'],
+    availableWeights: ['10 Mats'],
     productType: 'Packaged Goods'
   },
   {
@@ -2076,7 +2095,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: false,
     rating: 5,
     reviewsCount: 240,
-    availableWeights: ['2L Pot', '3L Pot'],
+    availableWeights: ['Clay'],
     productType: 'Packaged Goods'
   },
   {
@@ -2191,7 +2210,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: false,
     rating: 4.9,
     reviewsCount: 320,
-    availableWeights: ['100ml', '200ml'],
+    availableWeights: ['100ml'],
     productType: 'Packaged Goods'
   },
   {
@@ -2237,7 +2256,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: true,
     rating: 5,
     reviewsCount: 410,
-    availableWeights: ['350ml', '750ml'],
+    availableWeights: ['700ml'],
     productType: 'Packaged Goods'
   },
   {
@@ -2306,7 +2325,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: true,
     rating: 5,
     reviewsCount: 520,
-    availableWeights: ['10 Sachets', '30 Sachets'],
+    availableWeights: ['30pcs'],
     productType: 'Packaged Goods'
   },
   {
@@ -2375,7 +2394,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: true,
     rating: 4.9,
     reviewsCount: 210,
-    availableWeights: ['150g', '500g'],
+    availableWeights: ['100g'],
     productType: 'Packaged Goods'
   },
   {
@@ -2398,7 +2417,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: true,
     rating: 5,
     reviewsCount: 430,
-    availableWeights: ['200g', '500g'],
+    availableWeights: ['200g'],
     productType: 'Packaged Goods'
   },
   {
@@ -2450,7 +2469,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-elephant-house-creamsoda',
     sku: 'DR-EHC-106',
-    title: 'Elephant House Cream Soda (ක්‍රීම් සෝඩා - 1.5L)',
+    title: 'Elephant House Cream Soda (ක්‍රීම් සෝඩා)',
     description: 'Sri Lanka’s most iconic and beloved fizzy soda for over a century! Distinctive vanilla sweetness and effervescent refreshment for festivals and parties.',
     category: 'Tea, Coffee & Beverages',
     brand: 'Elephant House',
@@ -2458,7 +2477,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 8.00,
     unit: '300ml Can',
     unitWeight: '300ml',
-    imageUrl: '/products/prod-elephant-house-creamsoda.jpg',
+    imageUrl: '/products/prod-elephant-house-creamsoda-300ml.jpg',
     stock: 190,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -2469,12 +2488,13 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 650,
     availableWeights: ['300ml', '1L'],
     weightPrices: { '300ml': 6.00, '1L': 15.00 },
+    weightImages: { '300ml': '/products/prod-elephant-house-creamsoda-300ml.jpg', '1L': '/products/prod-elephant-house-creamsoda.jpg' },
     productType: 'Packaged Goods'
   },
   {
     id: 'prod-elephant-house-necto',
     sku: 'DR-EHN-107',
-    title: 'Elephant House Necto Carbonated Drink (නෙක්ටෝ බීම - 1.5L)',
+    title: 'Elephant House Necto Carbonated Drink (නෙක්ටෝ බීම)',
     description: 'The legendary sparkling ruby-red soda that defines Sri Lankan childhood memories. Rich berry-fruit sweetness best served chilled over ice.',
     category: 'Tea, Coffee & Beverages',
     brand: 'Elephant House',
@@ -2482,7 +2502,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPrice: 8.00,
     unit: '300ml Can',
     unitWeight: '300ml',
-    imageUrl: '/products/prod-elephant-house-necto.jpg',
+    imageUrl: '/products/prod-elephant-house-necto-300ml.jpg',
     stock: 165,
     store: 'Ceylon Foods Supermarket Bucharest',
     status: 'Active',
@@ -2493,6 +2513,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     reviewsCount: 480,
     availableWeights: ['300ml', '1L'],
     weightPrices: { '300ml': 6.00, '1L': 15.00 },
+    weightImages: { '300ml': '/products/prod-elephant-house-necto-300ml.jpg', '1L': '/products/prod-elephant-house-necto.jpg' },
     productType: 'Packaged Goods'
   },
   {
@@ -2515,7 +2536,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: true,
     rating: 5,
     reviewsCount: 590,
-    availableWeights: ['325ml Can', '1.5L'],
+    availableWeights: ['325ml'],
     productType: 'Packaged Goods'
   },
   {
@@ -2561,7 +2582,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isFarmSourced: true,
     rating: 4.8,
     reviewsCount: 210,
-    availableWeights: ['500ml', '1L'],
+    availableWeights: ['500ml'],
     productType: 'Packaged Goods'
   },
   {

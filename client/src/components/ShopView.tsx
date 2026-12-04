@@ -4,6 +4,7 @@ import {
   Plus,
   Minus,
   Heart,
+  ChevronLeft,
   ChevronRight,
   ShoppingCart,
   ShoppingBasket,
@@ -54,7 +55,13 @@ export const ShopView: React.FC<ShopViewProps> = ({
   const [onlyInStock, setOnlyInStock] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<'default' | 'priceLow' | 'priceHigh' | 'rating' | 'freshness'>('default');
   const [currentPageNum, setCurrentPageNum] = useState<number>(1);
+  const [selectedWeightsByProduct, setSelectedWeightsByProduct] = useState<Record<string, string>>({});
+  const [touchStartX, setTouchStartX] = useState<Record<string, number>>({});
   const itemsPerPage = 24;
+
+  const setProductWeight = (productId: string, weight: string) => {
+    setSelectedWeightsByProduct(prev => ({ ...prev, [productId]: weight }));
+  };
 
   const ALL_BRANDS = [
     'Wijaya Products',
@@ -512,12 +519,36 @@ export const ShopView: React.FC<ShopViewProps> = ({
           {/* Product Cards Grid — Exact Figma Popular Products Card Style */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {paginatedProducts.map((product, idx) => {
-              const inCartItem = cart.find(i => i.product.id === product.id);
+              const weights =
+                product.availableWeights && product.availableWeights.length > 1
+                  ? product.availableWeights
+                  : [product.availableWeights?.[0] || product.unitWeight || product.unit];
+              const isMultiPack = weights.length > 1;
+              const activeWeight =
+                selectedWeightsByProduct[product.id] && weights.includes(selectedWeightsByProduct[product.id])
+                  ? selectedWeightsByProduct[product.id]
+                  : weights[0];
+              const activeIdx = Math.max(0, weights.indexOf(activeWeight));
+              const activePrice = product.weightPrices?.[activeWeight] ?? product.price;
+              const activeOriginalPrice =
+                product.weightPrices?.[activeWeight]
+                  ? Math.round(product.weightPrices[activeWeight] * 1.2 * 10) / 10
+                  : product.originalPrice;
+
+              const inCartItem = cart.find(
+                i => i.product.id === product.id && (i.selectedWeight || weights[0]) === activeWeight
+              );
               const isWishlisted = wishlist.includes(product.id);
               const discountPercent =
-                product.originalPrice && product.originalPrice > product.price
-                  ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+                activeOriginalPrice && activeOriginalPrice > activePrice
+                  ? Math.round(((activeOriginalPrice - activePrice) / activeOriginalPrice) * 100)
                   : null;
+
+              const handleSlide = (e: React.MouseEvent, delta: number) => {
+                e.stopPropagation();
+                const nextIdx = (activeIdx + delta + weights.length) % weights.length;
+                setProductWeight(product.id, weights[nextIdx]);
+              };
 
               return (
                 <div
@@ -530,21 +561,109 @@ export const ShopView: React.FC<ShopViewProps> = ({
                       : 'bg-white border-transparent hover:border-[#15875D] shadow-[0_4px_14px_rgba(0,0,0,0.08)]'
                   }`}
                 >
-                  {/* Top Image & Badges */}
-                  <div className="relative">
-                    <div className="w-full h-48 rounded-md overflow-hidden bg-white dark:bg-zinc-900 flex items-center justify-center p-2">
-                      <img
-                        src={product.imageUrl}
-                        alt={product.title}
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = '/figma_prod_rice_sack.png';
-                        }}
-                        className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-108 select-none"
-                      />
+                  {/* Top Image Slider & Badges */}
+                  <div
+                    className="relative"
+                    onTouchStart={(e) => {
+                      if (!isMultiPack) return;
+                      setTouchStartX(prev => ({ ...prev, [product.id]: e.touches[0].clientX }));
+                    }}
+                    onTouchEnd={(e) => {
+                      if (!isMultiPack) return;
+                      const startX = touchStartX[product.id];
+                      if (startX === undefined) return;
+                      const diff = startX - e.changedTouches[0].clientX;
+                      if (Math.abs(diff) > 35) {
+                        const nextIdx = (activeIdx + (diff > 0 ? 1 : -1) + weights.length) % weights.length;
+                        setProductWeight(product.id, weights[nextIdx]);
+                      }
+                    }}
+                  >
+                    <div className="w-full h-52 rounded-md overflow-hidden bg-white dark:bg-zinc-900 relative">
+                      {isMultiPack ? (
+                        <div
+                          className="flex w-full h-full transition-transform duration-300 ease-out"
+                          style={{ transform: `translateX(-${activeIdx * 100}%)` }}
+                        >
+                          {weights.map((w) => {
+                            const imgSrc = product.weightImages?.[w] || product.imageUrl;
+                            return (
+                              <div
+                                key={w}
+                                className="w-full h-full shrink-0 flex items-center justify-center p-2"
+                              >
+                                <img
+                                  src={imgSrc}
+                                  alt={`${product.title} - ${w}`}
+                                  onError={(e) => {
+                                    (e.target as HTMLImageElement).src = product.imageUrl || '/figma_prod_rice_sack.png';
+                                  }}
+                                  className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-105 select-none"
+                                />
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center p-2">
+                          <img
+                            src={product.imageUrl}
+                            alt={product.title}
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src = '/figma_prod_rice_sack.png';
+                            }}
+                            className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-108 select-none"
+                          />
+                        </div>
+                      )}
+
+                      {/* Left / Right Packet Slide Arrows for Multi-Pack Products */}
+                      {isMultiPack && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={(e) => handleSlide(e, -1)}
+                            className="absolute left-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/95 dark:bg-zinc-800/95 border border-[#15875D]/30 text-[#0A6847] dark:text-[#80F6C7] shadow-sm flex items-center justify-center hover:bg-[#0A6847] hover:text-white transition z-10 cursor-pointer"
+                            aria-label="Previous packet size"
+                            title="Slide to previous packet"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={(e) => handleSlide(e, 1)}
+                            className="absolute right-1.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/95 dark:bg-zinc-800/95 border border-[#15875D]/30 text-[#0A6847] dark:text-[#80F6C7] shadow-sm flex items-center justify-center hover:bg-[#0A6847] hover:text-white transition z-10 cursor-pointer"
+                            aria-label="Next packet size"
+                            title="Slide to next packet"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+
+                          {/* Slide Indicator Dots & Current Pack Pill */}
+                          <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xs px-2.5 py-1 rounded-full border border-slate-200/80 dark:border-zinc-700 shadow-2xs z-10">
+                            {weights.map((w, wIdx) => (
+                              <button
+                                key={w}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setProductWeight(product.id, w);
+                                }}
+                                className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                                  wIdx === activeIdx
+                                    ? 'w-4 bg-[#0A6847]'
+                                    : 'w-1.5 bg-slate-300 dark:bg-zinc-600 hover:bg-[#15875D]'
+                                }`}
+                                aria-label={`View ${w} packet`}
+                              />
+                            ))}
+                          </div>
+                        </>
+                      )}
                     </div>
 
                     {discountPercent && (
-                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#F96D26] text-white text-[10px] font-bold shadow-xs">
+                      <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-[#F96D26] text-white text-[10px] font-bold shadow-xs z-10">
                         -{discountPercent}%
                       </span>
                     )}
@@ -554,7 +673,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                         e.stopPropagation();
                         onToggleWishlist(product.id);
                       }}
-                      className={`absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center border transition ${
+                      className={`absolute top-2 right-2 w-8 h-8 rounded-full flex items-center justify-center border transition z-10 ${
                         isWishlisted
                           ? 'bg-[#FFF4EE] border-[#F96D26] text-[#F96D26]'
                           : 'bg-[#F2F7F4] border-[#15875D]/30 text-[#1B8057] hover:text-[#F96D26]'
@@ -565,12 +684,19 @@ export const ShopView: React.FC<ShopViewProps> = ({
                     </button>
                   </div>
 
-                  {/* Figma Card Details: Title + Price Row, Unit Pill + Old Price Row, Bottom-Right Add Button */}
+                  {/* Figma Card Details: Title + Price Row, Interactive Pack Selector, Bottom-Right Add Button */}
                   <div className="mt-4 pt-2 space-y-2.5">
                     {/* Ceylon Origin Badge */}
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#0A6847] dark:text-emerald-400">
-                      <img src="/sri_lanka_flag.svg" alt="Sri Lanka" className="w-3.5 h-2.5 object-cover rounded-xs" />
-                      <span>{t.directCeylonImportBadge}</span>
+                    <div className="flex items-center justify-between gap-1.5 text-[11px] font-semibold text-[#0A6847] dark:text-emerald-400">
+                      <div className="flex items-center gap-1.5">
+                        <img src="/sri_lanka_flag.svg" alt="Sri Lanka" className="w-3.5 h-2.5 object-cover rounded-xs" />
+                        <span>{t.directCeylonImportBadge}</span>
+                      </div>
+                      {isMultiPack && (
+                        <span className="text-[10px] font-bold text-[#F96D26] bg-[#FFF4EE] dark:bg-orange-950/40 px-1.5 py-0.5 rounded">
+                          {weights.length} Packs
+                        </span>
+                      )}
                     </div>
 
                     <div className="flex items-start justify-between gap-2">
@@ -580,21 +706,51 @@ export const ShopView: React.FC<ShopViewProps> = ({
                       >
                         {product.title}
                       </h4>
-                      <span className="text-base font-bold text-black dark:text-white shrink-0">
-                        {product.price.toFixed(2)} lei
+                      <span className="text-base font-bold text-[#0A6847] dark:text-[#80F6C7] shrink-0">
+                        {activePrice.toFixed(2)} lei
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between">
-                      <span className="px-2.5 py-0.5 rounded bg-[#F2F7F4] dark:bg-zinc-800 text-[#9E9E9E] dark:text-zinc-300 text-xs font-medium">
-                        {product.unitWeight || product.unit}
-                      </span>
-                      {product.originalPrice ? (
-                        <span className="text-xs font-medium text-[#C7C7C7] line-through">
-                          {product.originalPrice.toFixed(2)} lei
+                    {/* Interactive Packet Selector Pills for Multi-Pack Items OR Single Weight Badge */}
+                    <div className="flex items-center justify-between gap-2">
+                      {isMultiPack ? (
+                        <div
+                          className="flex flex-wrap items-center gap-1.5"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {weights.map((w) => {
+                            const isSelected = w === activeWeight;
+                            return (
+                              <button
+                                key={w}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setProductWeight(product.id, w);
+                                }}
+                                className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition border cursor-pointer ${
+                                  isSelected
+                                    ? 'bg-[#0A6847] text-white border-[#0A6847] shadow-2xs'
+                                    : 'bg-[#F2F7F4] dark:bg-zinc-800 text-[#003D25] dark:text-zinc-300 border-[#15875D]/25 hover:border-[#0A6847]'
+                                }`}
+                              >
+                                {w}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <span className="px-2.5 py-0.5 rounded bg-[#F2F7F4] dark:bg-zinc-800 text-[#9E9E9E] dark:text-zinc-300 text-xs font-medium">
+                          {product.unitWeight || product.unit}
+                        </span>
+                      )}
+
+                      {activeOriginalPrice && activeOriginalPrice > activePrice ? (
+                        <span className="text-xs font-medium text-[#C7C7C7] line-through shrink-0">
+                          {activeOriginalPrice.toFixed(2)} lei
                         </span>
                       ) : (
-                        <span className="text-xs text-[#1B8057] font-medium">In Stock</span>
+                        <span className="text-xs text-[#1B8057] font-medium shrink-0">In Stock</span>
                       )}
                     </div>
 
@@ -631,7 +787,7 @@ export const ShopView: React.FC<ShopViewProps> = ({
                         <button
                           onClick={(e) => {
                             e.stopPropagation();
-                            onAddToCart(product, 1, product.availableWeights?.[0] || '1kg');
+                            onAddToCart(product, 1, activeWeight);
                           }}
                           className="h-[38px] px-4 rounded-lg bg-[#0A6847] hover:bg-[#075238] text-white font-bold text-xs inline-flex items-center gap-1.5 shadow-xs transition active:scale-95 cursor-pointer"
                           title={t.addToCart}

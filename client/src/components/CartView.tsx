@@ -209,7 +209,7 @@ export const CartView: React.FC<CartViewProps> = ({
 
                         <div className="w-16 h-16 rounded-lg overflow-hidden bg-white dark:bg-zinc-900 border border-[#15875D]/25 flex items-center justify-center p-1 shrink-0">
                           <img
-                            src={item.product.imageUrl}
+                            src={(item.selectedWeight && item.product.weightImages?.[item.selectedWeight]) || item.product.imageUrl}
                             alt={item.product.title}
                             className="w-full h-full object-contain"
                           />

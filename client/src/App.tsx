@@ -374,15 +374,20 @@ export default function ClientWebSupermarket() {
       .then(res => res.json())
       .then(data => {
         if (data.data && Array.isArray(data.data) && data.data.length > 0) {
-          const loadedProducts = data.data.map((p: Product) => ({
-            ...p,
-            availableWeights: p.unit === 'kg' ? ['500g', '1kg', '2kg'] : undefined,
-            productType: p.category.includes('Fruit') || p.category.includes('Veg')
-              ? 'Fresh Produce'
-              : p.category.includes('Dairy') || p.category.includes('Meat')
-              ? 'Chilled & Frozen'
-              : 'Packaged Goods'
-          }));
+          const loadedProducts = data.data.map((p: Product) => {
+            const fallback = INITIAL_PRODUCTS.find(ip => ip.id === p.id);
+            return {
+              ...p,
+              availableWeights: p.availableWeights || fallback?.availableWeights,
+              weightPrices: p.weightPrices || fallback?.weightPrices,
+              weightImages: p.weightImages || fallback?.weightImages,
+              productType: p.productType || (p.category.includes('Fruit') || p.category.includes('Veg')
+                ? 'Fresh Produce'
+                : p.category.includes('Dairy') || p.category.includes('Meat')
+                ? 'Chilled & Frozen'
+                : 'Packaged Goods')
+            };
+          });
           setProducts(loadedProducts);
         }
       })

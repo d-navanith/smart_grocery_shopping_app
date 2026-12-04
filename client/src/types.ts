@@ -22,6 +22,7 @@ export interface Product {
   reviewsCount: number;
   availableWeights?: string[];
   weightPrices?: Record<string, number>;
+  weightImages?: Record<string, string>;
   productType?: 'Fresh Produce' | 'Packaged Goods' | 'Chilled & Frozen';
 }
 
